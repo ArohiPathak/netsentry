@@ -15,15 +15,6 @@ NetSentry detects anomalous network flows using Isolation Forest without requiri
 
 ---
 
-## Usage
-
-```bash
-pip install -r requirements.txt
-
-# Run detection, explain top 5 flagged flows, and benchmark thresholds
-python main.py --data data --contamination 0.03 --top-k 5 --evaluate --export outputs/forensic_report.md
-
----
 
 ## Benchmark Results (UNSW-NB15)
 
@@ -47,3 +38,13 @@ Evaluated on **82,332 test flows** (**ROC-AUC: `0.7705`**):
 ## Tech Stack
 
 Python 3.10+ · `scikit-learn` · `shap` · `pandas` · `numpy`
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+
+# Run detection, explain top 5 flagged flows, and benchmark thresholds
+python main.py --data data --contamination 0.03 --top-k 5 --evaluate --export outputs/forensic_report.md
+
+---
