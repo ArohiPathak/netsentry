@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T06:00:18+00:00",
+  "generated_at": "2026-12-10T06:27:01+00:00",
   "metadata": {
-    "data_dir": "E:\\Arohi\\projects\\netsentry\\data",
+    "data_dir": "data",
     "contamination": 0.03,
     "n_features": 39,
     "n_train_benign": 56000,

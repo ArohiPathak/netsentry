@@ -9,7 +9,35 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+def _sanitize_value(value: Any, key_hint: str = "") -> Any:
+    cwd = Path.cwd().resolve()
+    if isinstance(value, dict):
+        return {k: _sanitize_value(v, str(k)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_sanitize_value(item, key_hint) for item in value]
+    if isinstance(value, (str, Path)):
+        text = str(value)
+        if "\\" in text or "/" in text or any(word in key_hint.lower() for word in ("path", "dir", "file", "data")):
+            try:
+                return Path(text).resolve().relative_to(cwd).as_posix()
+            except ValueError:
+                return Path(text).name
+    return value
 
+    if not metadata:
+        return {}
+    clean: Dict[str, Any] = {}
+    cwd = Path.cwd().resolve()
+    for key, value in metadata.items():
+        if isinstance(value, (str, Path)) and ("\\" in str(value) or "/" in str(value) or "path" in key.lower() or "data" in key.lower()):
+            try:
+                clean[key] = Path(value).resolve().relative_to(cwd).as_posix()
+            except ValueError:
+                clean[key] = Path(value).name
+        else:
+            clean[key] = value
+    return clean
+    
 def build_forensic_report(
     explanations: List[Dict[str, Any]],
     y_test: Optional[pd.Series] = None,
@@ -42,9 +70,10 @@ def build_forensic_report(
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "metadata": metadata or {},
+        "metadata": _sanitize_value(metadata or {}),
         "flagged_flows": flows,
     }
+
 
 
 def format_terminal_report(report: Dict[str, Any]) -> str:
@@ -218,7 +247,8 @@ def export_report(
             payload["evaluation"] = evaluation_df.to_dict(orient="records")
         if failure_analysis is not None:
             payload["failure_analysis"] = failure_analysis
-        dest.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        dest.write_text(json.dumps(_sanitize_value(payload), indent=2), encoding="utf-8")
+
     else:
         markdown = format_markdown_report(
             report,
