@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-12-10T06:00:18+00:00",
+  "metadata": {
+    "data_dir": "E:\\Arohi\\projects\\netsentry\\data",
+    "contamination": 0.03,
+    "n_features": 39,
+    "n_train_benign": 56000,
+    "n_test_flows": 82332,
+    "n_flagged_total": 9526,
+    "top_k_flows": 3,
+    "top_features_per_flow": 3
+  },
+  "flagged_flows": [
+    {
+      "rank": 1,
+      "flow_index": 10154,
+      "anomaly_score": -0.117986767137913,
+      "summary": "Flagged primarily due to elevated flow duration (`dur`, +12.1\u03c3, SHAP -1.149), elevated source-to-destination packet count (`spkts`, +20.3\u03c3, SHAP -0.926), and elevated destination packets retransmitted or dropped (`dloss`, +80.6\u03c3, SHAP -0.921).",
+      "top_features": [
+        {
+          "feature": "dur",
+          "description": "flow duration",
+          "z_score": 12.131448311943307,
+          "shap_value": -1.1489753440517234
+        },
+        {
+          "feature": "spkts",
+          "description": "source-to-destination packet count",
+          "z_score": 20.250970742766654,
+          "shap_value": -0.9262802153103985
+        },
+        {
+          "feature": "dloss",
+          "description": "destination packets retransmitted or dropped",
+          "z_score": 80.59717666297917,
+          "shap_value": -0.9206462445401121
+        }
+      ],
+      "true_label": 1,
+      "true_label_name": "ATTACK"
+    },
+    {
+      "rank": 2,
+      "flow_index": 35212,
+      "anomaly_score": -0.10379821201477024,
+      "summary": "Flagged primarily due to elevated flow duration (`dur`, +7.9\u03c3, SHAP -1.252), elevated destination packets retransmitted or dropped (`dloss`, +7.2\u03c3, SHAP -1.018), and elevated destination-to-source byte volume (`dbytes`, +7.5\u03c3, SHAP -0.990).",
+      "top_features": [
+        {
+          "feature": "dur",
+          "description": "flow duration",
+          "z_score": 7.854355697069722,
+          "shap_value": -1.2519176804000745
+        },
+        {
+          "feature": "dloss",
+          "description": "destination packets retransmitted or dropped",
+          "z_score": 7.233908435339071,
+          "shap_value": -1.018184512242442
+        },
+        {
+          "feature": "dbytes",
+          "description": "destination-to-source byte volume",
+          "z_score": 7.549332772790607,
+          "shap_value": -0.9902189918037039
+        }
+      ],
+      "true_label": 0,
+      "true_label_name": "NORMAL"
+    },
+    {
+      "rank": 3,
+      "flow_index": 46635,
+      "anomaly_score": -0.10260589283822907,
+      "summary": "Flagged primarily due to elevated flow duration (`dur`, +8.0\u03c3, SHAP -1.078), elevated destination packets retransmitted or dropped (`dloss`, +31.5\u03c3, SHAP -0.998), and elevated destination-to-source byte volume (`dbytes`, +30.2\u03c3, SHAP -0.930).",
+      "top_features": [
+        {
+          "feature": "dur",
+          "description": "flow duration",
+          "z_score": 8.035304907471183,
+          "shap_value": -1.078409752691514
+        },
+        {
+          "feature": "dloss",
+          "description": "destination packets retransmitted or dropped",
+          "z_score": 31.451107010483017,
+          "shap_value": -0.9977682600531261
+        },
+        {
+          "feature": "dbytes",
+          "description": "destination-to-source byte volume",
+          "z_score": 30.156902774800553,
+          "shap_value": -0.9295985594610101
+        }
+      ],
+      "true_label": 1,
+      "true_label_name": "ATTACK"
+    }
+  ],
+  "evaluation": [
+    {
+      "contamination": 0.01,
+      "flagged": 2736,
+      "flagged_pct": 3.3231307389593354,
+      "precision": 0.9119152046783626,
+      "recall": 0.05503838348186711,
+      "f1": 0.1038112673712241,
+      "fpr": 0.006513513513513513,
+      "tp": 2495,
+      "fp": 241,
+      "tn": 36759,
+      "fn": 42837
+    },
+    {
+      "contamination": 0.03,
+      "flagged": 9526,
+      "flagged_pct": 11.570227857941019,
+      "precision": 0.8953390720134369,
+      "recall": 0.1881452395658696,
+      "f1": 0.310948266433337,
+      "fpr": 0.026945945945945945,
+      "tp": 8529,
+      "fp": 997,
+      "tn": 36003,
+      "fn": 36803
+    },
+    {
+      "contamination": 0.05,
+      "flagged": 13068,
+      "flagged_pct": 15.872321818976825,
+      "precision": 0.8505509641873278,
+      "recall": 0.24519103503044207,
+      "f1": 0.38065068493150683,
+      "fpr": 0.05278378378378378,
+      "tp": 11115,
+      "fp": 1953,
+      "tn": 35047,
+      "fn": 34217
+    },
+    {
+      "contamination": 0.1,
+      "flagged": 21912,
+      "flagged_pct": 26.61419618131468,
+      "precision": 0.7761044176706827,
+      "recall": 0.37514338657019325,
+      "f1": 0.5057997739575278,
+      "fpr": 0.1325945945945946,
+      "tp": 17006,
+      "fp": 4906,
+      "tn": 32094,
+      "fn": 28326
+    },
+    {
+      "contamination": 0.15,
+      "flagged": 31169,
+      "flagged_pct": 37.857698100374094,
+      "precision": 0.7522859251179056,
+      "recall": 0.5172505073678637,
+      "f1": 0.6130115946196781,
+      "fpr": 0.2086756756756757,
+      "tp": 23448,
+      "fp": 7721,
+      "tn": 29279,
+      "fn": 21884
+    }
+  ],
+  "failure_analysis": {
+    "false_negatives": {
+      "count": 36803,
+      "low_and_slow_count": 14119,
+      "low_and_slow_pct": 38.3637203488846,
+      "median_z_vs_tp": {
+        "dur": {
+          "fn_median_z": -0.20932794286050432,
+          "tp_median_z": -0.20932856024626048
+        },
+        "sbytes": {
+          "fn_median_z": -0.3441768840095659,
+          "tp_median_z": -0.3517553436533589
+        },
+        "dbytes": {
+          "fn_median_z": -0.22179772105312037,
+          "tp_median_z": -0.22179772105312037
+        },
+        "spkts": {
+          "fn_median_z": -0.5009358971456626,
+          "tp_median_z": -0.5009358971456626
+        },
+        "dpkts": {
+          "fn_median_z": -0.35980766967978517,
+          "tp_median_z": -0.35980766967978517
+        },
+        "rate": {
+          "fn_median_z": 1.1334541528052136,
+          "tp_median_z": 1.6345641882239146
+        }
+      },
+      "missed_attack_categories": [
+        {
+          "category": "Backdoor",
+          "total": 583,
+          "missed": 583,
+          "miss_rate_pct": 100.0
+        },
+        {
+          "category": "Shellcode",
+          "total": 378,
+          "missed": 378,
+          "miss_rate_pct": 100.0
+        },
+        {
+          "category": "Reconnaissance",
+          "total": 3496,
+          "missed": 3494,
+          "miss_rate_pct": 99.94279176201373
+        },
+        {
+          "category": "Analysis",
+          "total": 677,
+          "missed": 675,
+          "miss_rate_pct": 99.70457902511079
+        },
+        {
+          "category": "Exploits",
+          "total": 11132,
+          "missed": 10926,
+          "miss_rate_pct": 98.1494789795185
+        }
+      ]
+    },
+    "false_positives": {
+      "count": 997,
+      "benign_burst_count": 661,
+      "benign_burst_pct": 66.29889669007021,
+      "mean_z_vs_tn": {
+        "dur": {
+          "fp_mean_z": 1.635347755407807,
+          "tn_mean_z": -0.04622735924647203
+        },
+        "sbytes": {
+          "fp_mean_z": 1.3122099231881457,
+          "tn_mean_z": -0.03935592179723769
+        },
+        "dbytes": {
+          "fp_mean_z": 2.117719352809778,
+          "tn_mean_z": -0.149267642414481
+        },
+        "spkts": {
+          "fp_mean_z": 1.7234028413475977,
+          "tn_mean_z": -0.19017506379266907
+        },
+        "dpkts": {
+          "fp_mean_z": 1.922615780136482,
+          "tn_mean_z": -0.17607560126759855
+        },
+        "rate": {
+          "fp_mean_z": 0.4605222945937715,
+          "tn_mean_z": 0.20705372161871777
+        }
+      }
+    },
+    "reference_contamination": 0.03,
+    "roc_auc": 0.7705161818153635
+  }
+}
